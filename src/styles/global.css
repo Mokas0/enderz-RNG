@@ -1,0 +1,449 @@
+:root {
+  --bg: #050510;
+  --panel: rgba(255, 255, 255, 0.04);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --text: #e8e8ff;
+  --dim: rgba(232, 232, 255, 0.5);
+
+  --r-common: #ffffff;
+  --r-uncommon: #4ade80;
+  --r-rare: #60a5fa;
+  --r-epic: #c084fc;
+  --r-legendary: #fbbf24;
+  --r-mythic: #f97316;
+  --r-divine: #67e8f9;
+  --r-cosmic: #a78bfa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rarity-common { --glow: var(--r-common); }
+.rarity-uncommon { --glow: var(--r-uncommon); }
+.rarity-rare { --glow: var(--r-rare); }
+.rarity-epic { --glow: var(--r-epic); }
+.rarity-legendary { --glow: var(--r-legendary); }
+.rarity-mythic { --glow: var(--r-mythic); }
+.rarity-divine { --glow: var(--r-divine); }
+.rarity-cosmic {
+  --glow: var(--r-cosmic);
+  background: linear-gradient(90deg, #f87171, #fbbf24, #4ade80, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.starfield {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 60%, #cdd, transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 20%, #aaccff, transparent),
+    radial-gradient(1px 1px at 55% 15%, #fff, transparent),
+    radial-gradient(900px 600px at 50% 40%, rgba(60, 40, 120, 0.25), transparent),
+    var(--bg);
+  background-size: 400px 400px, 350px 350px, 500px 500px, 300px 300px, 250px 250px, cover, cover;
+  animation: drift 120s linear infinite;
+  z-index: 0;
+}
+
+.topbar,
+.stage,
+.live-feed {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--panel-border);
+  backdrop-filter: blur(6px);
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+}
+.logo span {
+  color: var(--r-cosmic);
+  margin-left: 6px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: 0.18s;
+  letter-spacing: 1px;
+}
+button:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 20px;
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+}
+.roll-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  padding: 16px 48px;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.25), rgba(96, 165, 250, 0.15));
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 0 0 30px rgba(167, 139, 250, 0.25);
+}
+.roll-btn:hover:not(:disabled) {
+  box-shadow: 0 0 44px rgba(167, 139, 250, 0.45);
+}
+.auto-btn.on {
+  border-color: var(--r-legendary);
+  color: var(--r-legendary);
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.3);
+}
+
+.stat-strip {
+  display: flex;
+  gap: 34px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95rem;
+  color: var(--dim);
+}
+.stat-strip b {
+  color: var(--text);
+  margin-left: 6px;
+}
+
+/* luck bar */
+.luck-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+}
+.luck-now {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 1px;
+}
+.luck-now.boosted {
+  color: var(--r-legendary);
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.6);
+}
+.luck-timer {
+  margin-left: 8px;
+  opacity: 0.7;
+}
+.potions {
+  display: flex;
+  gap: 8px;
+}
+.potion {
+  position: relative;
+  font-size: 0.8rem;
+  padding: 7px 14px;
+}
+.potion-count {
+  display: inline-block;
+  margin-left: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 1px 7px;
+}
+
+/* live feed */
+.live-feed {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--panel-border);
+  padding: 12px 24px;
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+.feed-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--dim);
+  flex-shrink: 0;
+}
+.feed-track {
+  display: flex;
+  gap: 36px;
+  white-space: nowrap;
+  animation: feed-scroll 36s linear infinite;
+}
+.feed-item {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.feed-item .spark { margin-right: 6px; }
+.feed-item b { color: var(--c, #fff); }
+.feed-rarity {
+  color: var(--c, #fff);
+  font-weight: 700;
+  text-shadow: 0 0 12px var(--c);
+}
+.feed-ago { color: var(--dim); margin-left: 8px; }
+.feed-empty { color: var(--dim); font-size: 0.9rem; }
+
+/* aura card */
+.aura-card {
+  width: 240px;
+  padding: 24px 18px 20px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--glow, var(--panel-border));
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 40px -8px var(--glow);
+}
+.aura-card.mini {
+  width: 130px;
+  padding: 14px 8px;
+  box-shadow: 0 0 22px -10px var(--glow);
+}
+.aura-orb {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 14px;
+}
+.aura-card.mini .aura-orb { width: 64px; height: 64px; }
+.orb-core {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 30px 6px var(--primary);
+  animation: orb-breathe 3s ease-in-out infinite;
+}
+.orb-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary), transparent 70%);
+  opacity: 0.5;
+  filter: blur(6px);
+}
+.aura-name {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+.aura-card.mini .aura-name { font-size: 0.8rem; }
+.rarity-badge {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: var(--glow);
+  text-shadow: 0 0 10px var(--glow);
+}
+.odds-label {
+  margin-top: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--dim);
+}
+.new-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: var(--r-legendary);
+  color: #1a1400;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 10px;
+  box-shadow: 0 0 16px var(--r-legendary);
+  animation: pop-in 0.4s ease;
+}
+.count-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
+/* modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 2, 10, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: fade 0.2s ease;
+}
+.modal {
+  width: min(900px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #0a0a18;
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 26px;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.modal-head h2 {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+}
+.x { padding: 6px 12px; }
+
+.inv-stats,
+.prof-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--dim);
+  margin-bottom: 20px;
+}
+.inv-stats b,
+.prof-stats b { color: var(--text); }
+.prof-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.prof-stats span { font-size: 0.75rem; }
+.prof-stats b { font-size: 1.3rem; }
+.sort-tabs { margin-left: auto; display: flex; gap: 6px; }
+.sort-tabs button { padding: 5px 12px; font-size: 0.78rem; text-transform: capitalize; }
+.sort-tabs .on { border-color: var(--r-cosmic); color: var(--r-cosmic); }
+
+.inv-grid,
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+}
+.inv-empty { color: var(--dim); padding: 20px; }
+.pick { padding: 4px; background: none; border: 1px solid transparent; }
+.pick.on { border-color: var(--r-cosmic); box-shadow: 0 0 18px rgba(167,139,250,0.4); }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.field span { font-size: 0.8rem; color: var(--dim); }
+.field input {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+}
+.showcase { margin: 18px 0; }
+.showcase-head { font-family: 'Orbitron', sans-serif; letter-spacing: 2px; margin-bottom: 10px; }
+.showcase-head small { color: var(--dim); }
+.showcase-row { display: flex; gap: 14px; min-height: 40px; flex-wrap: wrap; }
+.save-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, rgba(167,139,250,0.3), rgba(96,165,250,0.2));
+  border-color: rgba(167,139,250,0.5);
+}
+
+.reward-pop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,2,10,0.7);
+  z-index: 60;
+}
+.reward-card {
+  text-align: center;
+  background: #0a0a18;
+  border: 1px solid var(--r-legendary);
+  border-radius: 18px;
+  padding: 30px 40px;
+  box-shadow: 0 0 50px rgba(251,191,36,0.3);
+  animation: pop-in 0.4s ease;
+}
+.reward-card h3 { font-family: 'Orbitron', sans-serif; margin-bottom: 10px; }
+.reward-card p { color: var(--dim); margin-bottom: 18px; }
+
+.roll-error {
+  color: #f87171;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+}
+.boot-error {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 20px;
+}
+.boot-error h1 { font-family: 'Orbitron', sans-serif; }
+.boot-error .dim { color: var(--dim); font-size: 0.9rem; }
